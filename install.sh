@@ -254,13 +254,25 @@ set_default_shell() {
 # --- Deploy dotfiles ---
 deploy_dotfiles() {
   section "Deploy dotfiles"
+  # .zshrc and .claude are never synced over what is there: a machine's ~/.zshrc usually carries its own lines
+  # (identities, functions, installers' PATH edits) and ~/.claude holds that machine's Claude Code settings.
   rsync -avz --exclude '.git' \
+             --exclude '.gitignore' \
+             --exclude '.claude' \
+             --exclude '.zshrc' \
              --exclude 'install.sh' \
              --exclude 'README.md' \
              --exclude 'CLAUDE.md' \
              --exclude 'images' \
              --exclude 'fonts' \
              "$REPO_DIR/" "$HOME/"
+  if [ ! -f "$HOME/.zshrc" ]; then
+    cp "$REPO_DIR/.zshrc" "$HOME/.zshrc"
+    ok "Installed ~/.zshrc"
+  elif ! cmp -s "$REPO_DIR/.zshrc" "$HOME/.zshrc"; then
+    cp "$REPO_DIR/.zshrc" "$HOME/.zshrc.zsh-tmux-completions"
+    warn "~/.zshrc exists and differs: left untouched; this repo's version is at ~/.zshrc.zsh-tmux-completions to merge by hand"
+  fi
   ok "Synced to $HOME"
 }
 

@@ -58,6 +58,8 @@ On macOS, runs `sudo chmod -R go-w /opt/homebrew/share` to remove group-write pe
 
 Installs [Oh My Zsh](https://ohmyz.sh/) if not already present (using `RUNZSH=no KEEP_ZSHRC=yes` so it does not overwrite your existing `.zshrc` or launch a new shell mid-script).
 
+The dotfiles step never overwrites an existing `~/.zshrc`: if yours differs, this repo's version is written to `~/.zshrc.zsh-tmux-completions` for you to merge. `~/.claude` is never touched.
+
 Then clones or updates the following plugins and theme into `~/.oh-my-zsh/custom/`:
 
 | Plugin / Theme | Purpose |
